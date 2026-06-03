@@ -1,5 +1,27 @@
 # TODO — Sub-project 1: Data Foundation
 
+## Progress
+
+**Overall**
+```
+░░░░░░░░░░░░░░░░░░░░  0%  (0 / 28)
+```
+
+| Section | Bar | Done |
+|---|---|---|
+| Setup | `░░░░░░░░░░░░░░░░░░░░` | 0 / 4 |
+| src/api/auth.py | `░░░░░░░░░░░░░░░░░░░░` | 0 / 4 |
+| src/api/client.py | `░░░░░░░░░░░░░░░░░░░░` | 0 / 4 |
+| src/data/activities.py | `░░░░░░░░░░░░░░░░░░░░` | 0 / 5 |
+| src/data/gpx.py | `░░░░░░░░░░░░░░░░░░░░` | 0 / 3 |
+| main.py | `░░░░░░░░░░░░░░░░░░░░` | 0 / 3 |
+| Tests | `░░░░░░░░░░░░░░░░░░░░` | 0 / 2 |
+| QA | `░░░░░░░░░░░░░░░░░░░░` | 0 / 3 |
+
+> Each bar is 20 chars — `▓` = done, `░` = remaining. Update as tasks are ticked off.
+
+---
+
 ## In progress
 
 - [ ] Write implementation plan (writing-plans skill)
