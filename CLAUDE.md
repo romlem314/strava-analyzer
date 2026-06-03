@@ -141,6 +141,20 @@ Training plan logic must be grounded in the research in `docs/scientific_evidenc
 - **Periodize** around the goal race: Base → Build → Specific → Taper
 - **Sleep ≥ 8h** is a first-class training variable
 
+## Git Workflow
+
+- **Never commit directly to `main`** — always create a feature branch first
+- Branch naming: `feature/<topic>`, `fix/<topic>`, `docs/<topic>`, `chore/<topic>`
+- One branch per logical unit of work (one sub-project, one feature, one fix)
+- After work is done and QA passes, open a PR to `main` — do not push directly
+- Exception: only push to `main` if the user explicitly says so in the current message
+
+```bash
+git checkout -b feature/data-foundation   # start work
+# ... commits ...
+gh pr create --title "..." --body "..."   # propose PR when done
+```
+
 ## QA Gate
 
 A task is not done until all three pass:
