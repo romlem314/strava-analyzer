@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.file_path // \"\"' | grep -q 'contracts/spec\\.yaml$' && printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"PostToolUse\",\"additionalContext\":\"You edited contracts/spec.yaml. Before finishing, regenerate the API client: run `make generate` to update frontend/src/api/generated/ from the new spec, then update frontend/src/api/msw/handlers.ts if new endpoints were added.\"}}' || true",
+            "statusMessage": "Checking spec.yaml sync"
+          }
+        ]
+      }
+    ]
+  }
+}
