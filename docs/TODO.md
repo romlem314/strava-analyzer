@@ -4,19 +4,19 @@
 
 **Overall**
 ```
-░░░░░░░░░░░░░░░░░░░░  0%  (0 / 28)
+▓▓▓▓▓▓▓▓▓░░░░░░░░░░░  46%  (13 / 28)
 ```
 
 | Section | Bar | Done |
 |---|---|---|
-| Setup | `░░░░░░░░░░░░░░░░░░░░` | 0 / 4 |
-| src/api/auth.py | `░░░░░░░░░░░░░░░░░░░░` | 0 / 4 |
-| src/api/client.py | `░░░░░░░░░░░░░░░░░░░░` | 0 / 4 |
+| Setup                  | `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓` | 4 / 4 |
+| src/api/auth.py        | `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓` | 4 / 4 |
+| src/api/client.py      | `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓` | 4 / 4 |
 | src/data/activities.py | `░░░░░░░░░░░░░░░░░░░░` | 0 / 5 |
-| src/data/gpx.py | `░░░░░░░░░░░░░░░░░░░░` | 0 / 3 |
-| main.py | `░░░░░░░░░░░░░░░░░░░░` | 0 / 3 |
-| Tests | `░░░░░░░░░░░░░░░░░░░░` | 0 / 2 |
-| QA | `░░░░░░░░░░░░░░░░░░░░` | 0 / 3 |
+| src/data/gpx.py        | `░░░░░░░░░░░░░░░░░░░░` | 0 / 3 |
+| main.py                | `░░░░░░░░░░░░░░░░░░░░` | 0 / 3 |
+| Tests                  | `▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░` | 1 / 2 |
+| QA                     | `░░░░░░░░░░░░░░░░░░░░` | 0 / 3 |
 
 > Each bar is 20 chars — `▓` = done, `░` = remaining. Update as tasks are ticked off.
 
@@ -24,27 +24,27 @@
 
 ## In progress
 
-- [ ] Write implementation plan (writing-plans skill)
+- [x] Write implementation plan (writing-plans skill)
 
 ## Sub-project 1 tasks
 
 ### Setup
-- [ ] Add `gpxpy`, `typer`, `polars` to `requirements.txt`, remove `pandas`
-- [ ] Add `ruff` and `pytest` to dev dependencies
-- [ ] Create `.env.example` with `STRAVA_CLIENT_ID` and `STRAVA_CLIENT_SECRET`
-- [ ] Create `docs/` and `tests/` directories
+- [x] Add `gpxpy`, `typer`, `polars` to `requirements.txt`, remove `pandas`
+- [x] Add `ruff` and `pytest` to dev dependencies
+- [x] Create `.env.example` with `STRAVA_CLIENT_ID` and `STRAVA_CLIENT_SECRET`
+- [x] Create `docs/` and `tests/` directories
 
 ### src/api/auth.py
-- [ ] Migrate existing `StravaAuth` class from `src/auth.py`
-- [ ] Add token persistence to `~/.strava_token.json`
-- [ ] Add token refresh logic (Strava tokens expire every 6 hours)
-- [ ] Remove hardcoded credentials from `config/credentials.py` → use `.env`
+- [x] Migrate existing `StravaAuth` class from `src/auth.py`
+- [x] Add token persistence to `~/.strava_token.json`
+- [x] Add token refresh logic (Strava tokens expire every 6 hours)
+- [x] Remove hardcoded credentials from `config/credentials.py` → use `.env`
 
 ### src/api/client.py
-- [ ] Threaded activity page fetching with `ThreadPoolExecutor`
-- [ ] Incremental fetch — read `sync.json`, only fetch after `last_sync`
-- [ ] Parallel GPX download (one thread per activity)
-- [ ] Full re-fetch with `--full` flag
+- [x] Threaded activity page fetching with `ThreadPoolExecutor`
+- [x] Incremental fetch — read `sync.json`, only fetch after `last_sync`
+- [x] Parallel GPX download (one thread per activity)
+- [x] Full re-fetch with `--full` flag
 
 ### src/data/activities.py
 - [ ] Replace pandas with Polars
@@ -54,9 +54,9 @@
 - [ ] Update `sync.json` after successful write
 
 ### src/data/gpx.py
-- [ ] Parse GPX files with `gpxpy`
-- [ ] Extract: distance, elevation, pace per point → Polars DataFrame
-- [ ] Save per-activity Parquet alongside the raw GPX
+- [ ] Parse GPS streams → Polars DataFrame
+- [ ] Extract: distance, elevation, pace per point
+- [ ] Save per-activity Parquet alongside the raw data
 
 ### main.py (Typer CLI)
 - [ ] `auth` command — OAuth flow
@@ -64,7 +64,7 @@
 - [ ] `status` command — show last sync date + total activity count
 
 ### Tests
-- [ ] `tests/test_api.py` — mock HTTP, verify threading, token refresh
+- [x] `tests/test_api.py` — mock HTTP, verify threading, token refresh (7 tests)
 - [ ] `tests/test_data.py` — unit conversions, schema, incremental sync logic
 
 ### QA
