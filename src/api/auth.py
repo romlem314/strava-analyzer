@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 import requests
+import typer
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -19,17 +20,17 @@ _AUTH_URL = "https://www.strava.com/oauth/authorize"
 _CALLBACK_PORT = 8000
 
 
-def load_token() -> dict | None:
+def load_token() -> dict[str, object] | None:
     if TOKEN_PATH.exists():
         return json.loads(TOKEN_PATH.read_text())
     return None
 
 
-def save_token(token: dict) -> None:
+def save_token(token: dict[str, object]) -> None:
     TOKEN_PATH.write_text(json.dumps(token, indent=2))
 
 
-def _refresh(refresh_token: str) -> dict:
+def _refresh(refresh_token: str) -> dict[str, object]:
     resp = requests.post(_TOKEN_URL, data={
         "client_id": os.environ["STRAVA_CLIENT_ID"],
         "client_secret": os.environ["STRAVA_CLIENT_SECRET"],
@@ -41,7 +42,7 @@ def _refresh(refresh_token: str) -> dict:
     return resp.json()
 
 
-def _oauth_flow() -> dict:
+def _oauth_flow() -> dict[str, object]:
     client_id = os.environ["STRAVA_CLIENT_ID"]
     auth_url = (
         f"{_AUTH_URL}?client_id={client_id}"
@@ -68,7 +69,7 @@ def _oauth_flow() -> dict:
         def log_message(self, fmt: str, *args: object) -> None:
             pass
 
-    print("Opening browser for Strava authorization...")
+    typer.echo("Opening browser for Strava authorization...")
     webbrowser.open(auth_url)
     server = HTTPServer(("localhost", _CALLBACK_PORT), _CallbackHandler)
     server.handle_request()
@@ -88,14 +89,14 @@ def _oauth_flow() -> dict:
 
     data = resp.json()
     athlete = data.get("athlete", {})
-    first = athlete.get("firstname", "")
-    last = athlete.get("lastname", "")
+    firstname = athlete.get("firstname", "")
+    lastname = athlete.get("lastname", "")
     return {
         "access_token": data["access_token"],
         "refresh_token": data["refresh_token"],
         "expires_at": data["expires_at"],
         "athlete_id": athlete.get("id"),
-        "athlete_name": f"{first}_{last}".lower().strip("_").replace(" ", "_"),
+        "athlete_name": f"{firstname}_{lastname}".lower().strip("_").replace(" ", "_"),
     }
 
 
