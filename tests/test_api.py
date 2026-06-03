@@ -67,3 +67,66 @@ def test_get_access_token_refreshes_expired_token(tmp_path, monkeypatch):
         result = get_access_token()
 
     assert result == "new_token"
+
+
+# ── Client tests ─────────────────────────────────────────────────────────────
+
+
+def test_fetch_activities_assembles_pages_in_order():
+    page_data = {
+        1: [{"id": 1, "name": "Run A"}],
+        2: [{"id": 2, "name": "Run B"}],
+        3: [], 4: [],
+    }
+
+    def fake_get(url, headers=None, params=None):
+        page = (params or {}).get("page", 1)
+        mock = MagicMock()
+        mock.status_code = 200
+        mock.json.return_value = page_data.get(page, [])
+        return mock
+
+    with patch("src.api.client.requests.get", side_effect=fake_get):
+        from src.api.client import fetch_activities
+        result = fetch_activities("token", after=None, before=None)
+
+    assert sorted(a["id"] for a in result) == [1, 2]
+
+
+def test_fetch_activities_passes_after_param():
+    def fake_get(url, headers=None, params=None):
+        mock = MagicMock()
+        mock.status_code = 200
+        mock.json.return_value = []
+        return mock
+
+    with patch("src.api.client.requests.get", side_effect=fake_get) as mock_get:
+        from src.api.client import fetch_activities
+        fetch_activities("token", after=1700000000, before=None)
+
+    first_call_params = mock_get.call_args_list[0][1]["params"]
+    assert first_call_params["after"] == 1700000000
+
+
+def test_fetch_gps_streams_uses_thread_pool():
+    mock_resp = MagicMock()
+    mock_resp.status_code = 200
+    mock_resp.json.return_value = {
+        "latlng": {"data": [[48.8, 2.3]]},
+        "altitude": {"data": [100.0]},
+        "time": {"data": [0]},
+        "distance": {"data": [0.0]},
+    }
+
+    with patch("src.api.client.requests.get", return_value=mock_resp):
+        with patch("src.api.client.ThreadPoolExecutor") as mock_pool_cls:
+            mock_pool = MagicMock()
+            mock_pool.__enter__ = MagicMock(return_value=mock_pool)
+            mock_pool.__exit__ = MagicMock(return_value=False)
+            mock_pool_cls.return_value = mock_pool
+
+            from src.api.client import fetch_gps_streams
+            fetch_gps_streams("token", [101, 102, 103])
+
+    mock_pool_cls.assert_called_once_with(max_workers=4)
+    assert mock_pool.submit.call_count == 3
